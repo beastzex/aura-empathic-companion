@@ -81,22 +81,9 @@ export const ChatInterface: React.FC<ChatInterfaceProps> = ({
   };
 
   return (
-    <div className="flex flex-col h-full max-w-4xl mx-auto p-4">
-      {/* Header */}
-      <div className="glass-card p-6 mb-6 text-center">
-        <div className="flex items-center justify-center gap-3 mb-2">
-          <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-400 to-purple-500 flex items-center justify-center animate-pulse-glow">
-            <Brain className="w-5 h-5 text-white" />
-          </div>
-          <h1 className="text-3xl font-bold bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
-            Aura
-          </h1>
-        </div>
-        <p className="text-muted-foreground">Your Confidential AI Companion</p>
-      </div>
-
-      {/* Chat Messages */}
-      <Card className="flex-1 glass-card p-6 mb-4 overflow-hidden">
+    <div className="flex flex-col h-full max-w-4xl mx-auto">
+      {/* Chat Messages Container */}
+      <Card className="flex-1 glass-card p-6 overflow-hidden shadow-lg">
         <div className="h-full flex flex-col">
           <div className="flex-1 overflow-y-auto space-y-4 pr-2">
             {messages.map((message) => (
@@ -104,31 +91,50 @@ export const ChatInterface: React.FC<ChatInterfaceProps> = ({
                 key={message.id}
                 className={`flex ${message.isUser ? 'justify-end' : 'justify-start'} animate-fade-in`}
               >
-                <div
-                  className={`${
-                    message.isUser ? 'chat-bubble-user' : 'chat-bubble-ai'
-                  } animate-fade-in`}
-                >
-                  <p className="text-sm leading-relaxed">{message.text}</p>
-                  <span className="text-xs opacity-70 mt-1 block">
-                    {message.timestamp.toLocaleTimeString([], {
-                      hour: '2-digit',
-                      minute: '2-digit',
-                    })}
-                  </span>
+                <div className="flex items-start gap-3 max-w-[85%]">
+                  {!message.isUser && (
+                    <div className="w-8 h-8 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center flex-shrink-0 shadow-lg">
+                      <Brain className="w-4 h-4 text-white" />
+                    </div>
+                  )}
+                  <div
+                    className={`${
+                      message.isUser
+                        ? 'chat-bubble-user'
+                        : 'chat-bubble-ai'
+                    }`}
+                  >
+                    <p className="text-sm leading-relaxed">{message.text}</p>
+                    <span className="text-xs opacity-70 mt-2 block">
+                      {message.timestamp.toLocaleTimeString([], {
+                        hour: '2-digit',
+                        minute: '2-digit',
+                      })}
+                    </span>
+                  </div>
+                  {message.isUser && (
+                    <div className="w-8 h-8 rounded-full bg-gradient-to-br from-green-500 to-blue-500 flex items-center justify-center flex-shrink-0 shadow-lg">
+                      <span className="text-white font-bold text-xs">U</span>
+                    </div>
+                  )}
                 </div>
               </div>
             ))}
-            
+
             {isTyping && (
               <div className="flex justify-start animate-fade-in">
-                <div className="chat-bubble-ai">
-                  <div className="typing-indicator">
-                    <div className="typing-dot"></div>
-                    <div className="typing-dot"></div>
-                    <div className="typing-dot"></div>
+                <div className="flex items-start gap-3">
+                  <div className="w-8 h-8 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center shadow-lg">
+                    <Brain className="w-4 h-4 text-white" />
                   </div>
-                  <p className="text-xs opacity-70 mt-2">Aura is thinking...</p>
+                  <div className="chat-bubble-ai">
+                    <div className="typing-indicator">
+                      <div className="typing-dot"></div>
+                      <div className="typing-dot"></div>
+                      <div className="typing-dot"></div>
+                    </div>
+                    <p className="text-xs opacity-70 mt-2">Aura is thinking...</p>
+                  </div>
                 </div>
               </div>
             )}
@@ -137,54 +143,34 @@ export const ChatInterface: React.FC<ChatInterfaceProps> = ({
         </div>
       </Card>
 
-      {/* Wellness Tools */}
-      <div className="flex gap-3 mb-4 justify-center">
-        <Button
-          onClick={onBreathingExercise}
-          className="wellness-button flex items-center gap-2"
-          size="sm"
-        >
-          <Heart className="w-4 h-4" />
-          Breathing Exercise
-        </Button>
-        <Button
-          onClick={onAffirmation}
-          className="wellness-button flex items-center gap-2"
-          size="sm"
-        >
-          <Brain className="w-4 h-4" />
-          Affirmation
-        </Button>
-      </div>
-
-      {/* Input Area */}
-      <div className="glass-card p-4">
+      {/* Input Area - Enhanced */}
+      <div className="glass-card p-4 mt-4 shadow-lg">
         <div className="flex gap-3 items-end">
           <div className="flex-1">
             <Input
               value={inputText}
               onChange={(e) => setInputText(e.target.value)}
               onKeyPress={handleKeyPress}
-              placeholder="Share what's on your mind... I'm here to listen"
-              className="border-0 bg-surface-elevated/50 backdrop-blur-sm resize-none"
+              placeholder="Share what's on your mind... I'm here to listen 💙"
+              className="border border-border bg-surface-elevated backdrop-blur-sm text-foreground placeholder:text-muted-foreground h-12 text-base rounded-xl focus:ring-2 focus:ring-primary transition-all duration-200"
               disabled={isTyping}
             />
           </div>
           <Button
             onClick={toggleListening}
-            size="icon"
-            variant={isListening ? "default" : "outline"}
-            className={`shrink-0 ${isListening ? 'animate-pulse-glow' : ''}`}
+            size="lg"
+            variant="outline"
+            className={`shrink-0 border-border hover:bg-accent transition-all duration-200 rounded-xl ${isListening ? 'bg-destructive/20 border-destructive/50 text-destructive' : 'hover:bg-accent'}`}
           >
-            {isListening ? <Mic className="w-4 h-4" /> : <MicOff className="w-4 h-4" />}
+            {isListening ? <Mic className="w-5 h-5" /> : <MicOff className="w-5 h-5" />}
           </Button>
           <Button
             onClick={sendMessage}
-            size="icon"
+            size="lg"
             disabled={!inputText.trim() || isTyping}
-            className="shrink-0 wellness-button"
+            className="shrink-0 wellness-button rounded-xl"
           >
-            <Send className="w-4 h-4" />
+            <Send className="w-5 h-5" />
           </Button>
         </div>
       </div>

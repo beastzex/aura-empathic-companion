@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import tailwindcssAnimate from "tailwindcss-animate";
 
 export default {
   darkMode: ["class"],
@@ -80,6 +81,44 @@ export default {
             height: "0",
           },
         },
+        "breathe": {
+          "0%, 100%": {
+            transform: "scale(1)",
+            opacity: "0.8",
+          },
+          "50%": {
+            transform: "scale(1.3)",
+            opacity: "1",
+          },
+        },
+        "typing": {
+          "0%, 60%, 100%": {
+            transform: "translateY(0)",
+            opacity: "0.4",
+          },
+          "30%": {
+            transform: "translateY(-10px)",
+            opacity: "1",
+          },
+        },
+        "fadeIn": {
+          from: {
+            opacity: "0",
+            transform: "translateY(10px)",
+          },
+          to: {
+            opacity: "1",
+            transform: "translateY(0)",
+          },
+        },
+        "pulse-glow": {
+          "0%, 100%": {
+            "box-shadow": "0 0 20px hsl(var(--wellness-primary) / 0.3)",
+          },
+          "50%": {
+            "box-shadow": "0 0 40px hsl(var(--wellness-primary) / 0.6)",
+          },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
@@ -91,5 +130,5 @@ export default {
       },
     },
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [tailwindcssAnimate],
 } satisfies Config;
